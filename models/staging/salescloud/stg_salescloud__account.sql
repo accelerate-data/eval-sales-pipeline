@@ -22,15 +22,11 @@ renamed as (
         -- Foreign keys
         ownerid as owner_id,
 
-        -- Flags
-        isdeleted as is_deleted,
-
         -- Audit fields
-        createddate as created_date,
-        lastmodifieddate as last_modified_date
+        TRY_CAST(createddate AS TIMESTAMP) as created_date,
+        TRY_CAST(lastmodifieddate AS TIMESTAMP) as last_modified_date
 
     from source
-    where isdeleted = false  -- Exclude soft-deleted records
 )
 
 select * from renamed

@@ -19,12 +19,12 @@ renamed as (
         profileid as profile_id,
         title as job_title,
 
-        -- Flags
-        isactive as is_active,
+        -- Flags (source stores as BIGINT 1/0; cast to BOOLEAN)
+        CAST(isactive AS BOOLEAN) as is_active,
 
         -- Audit fields
-        createddate as created_date,
-        lastmodifieddate as last_modified_date
+        TRY_CAST(createddate AS TIMESTAMP) as created_date,
+        TRY_CAST(lastmodifieddate AS TIMESTAMP) as last_modified_date
 
     from source
 )

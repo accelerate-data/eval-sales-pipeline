@@ -1,0 +1,14 @@
+name: sales_pipeline
+
+destination:
+  type: duckdb
+  defaultSchema: analytics
+
+dataLocation:
+  dev: ./data/dev.duckdb
+
+sources:
+  - name: salescloud
+    database: sales_pipeline
+    schema: raw
+    description: Salesforce Sales Cloud data (Opportunity, Account, User)

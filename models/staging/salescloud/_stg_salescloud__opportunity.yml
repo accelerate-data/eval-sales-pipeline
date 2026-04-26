@@ -82,20 +82,6 @@ models:
           - accepted_values:
               values: [true, false]
 
-      - name: is_deleted
-        description: Boolean flag indicating soft deletion (always false in this view due to filter)
-        data_type: boolean
-        tests:
-          - not_null
-          - accepted_values:
-              values: [false]
-              config:
-                severity: warn
-
       - name: last_modified_date
         description: Timestamp of last modification to this opportunity
-        data_type: timestamp
-
-      - name: system_modified_timestamp
-        description: System-maintained modification timestamp
         data_type: timestamp

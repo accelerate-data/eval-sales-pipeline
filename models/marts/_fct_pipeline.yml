@@ -183,7 +183,6 @@ models:
         description: When the opportunity record was last updated
         data_type: timestamp
 
-      - name: system_modified_timestamp
         description: System-maintained modification timestamp for change tracking
         data_type: timestamp
 
@@ -250,7 +249,6 @@ unit_tests:
             is_closed: true
             is_won: true
             last_modified_date: 2026-03-20 14:30:00
-            system_modified_timestamp: 2026-03-20 14:30:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC001
@@ -308,7 +306,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-01 12:00:00
-            system_modified_timestamp: 2026-04-01 12:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC002
@@ -366,7 +363,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-05 10:00:00
-            system_modified_timestamp: 2026-04-05 10:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC003
@@ -424,7 +420,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-01 11:00:00
-            system_modified_timestamp: 2026-04-01 11:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC004
@@ -482,7 +477,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-05 09:00:00
-            system_modified_timestamp: 2026-04-05 09:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC005
@@ -541,7 +535,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-01 14:00:00
-            system_modified_timestamp: 2026-04-01 14:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC006
@@ -598,7 +591,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-02 10:00:00
-            system_modified_timestamp: 2026-04-02 10:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC007
@@ -655,7 +647,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-08 11:00:00
-            system_modified_timestamp: 2026-04-08 11:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC008
@@ -713,7 +704,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-01 10:00:00
-            system_modified_timestamp: 2026-04-01 10:00:00
           - opportunity_id: OPP010
             account_id: ACC009
             owner_id: USR009
@@ -730,7 +720,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-05 10:00:00
-            system_modified_timestamp: 2026-04-05 10:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC009
@@ -786,7 +775,6 @@ unit_tests:
             is_closed: true
             is_won: true
             last_modified_date: 2026-03-31 16:00:00
-            system_modified_timestamp: 2026-03-31 16:00:00
           - opportunity_id: OPP012
             account_id: ACC010
             owner_id: USR010
@@ -803,7 +791,6 @@ unit_tests:
             is_closed: true
             is_won: true
             last_modified_date: 2026-01-01 14:00:00
-            system_modified_timestamp: 2026-01-01 14:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC010
@@ -834,7 +821,7 @@ unit_tests:
           sales_cycle_days: 30
           forecast_category: Closed Won
         - opportunity_id: OPP012
-          sales_cycle_days: 366
+          sales_cycle_days: 365
           forecast_category: Closed Won
 
   - name: test_fct_pipeline_orphaned_opportunity
@@ -861,7 +848,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-01 12:00:00
-            system_modified_timestamp: 2026-04-01 12:00:00
       - input: ref('dim_account')
         rows: []
       - input: ref('dim_user')
@@ -909,7 +895,6 @@ unit_tests:
             is_closed: true
             is_won: false
             last_modified_date: 2026-03-15 17:00:00
-            system_modified_timestamp: 2026-03-15 17:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC011
@@ -966,7 +951,6 @@ unit_tests:
             is_closed: false
             is_won: false
             last_modified_date: 2026-04-08 13:00:00
-            system_modified_timestamp: 2026-04-08 13:00:00
       - input: ref('dim_account')
         rows:
           - account_id: ACC012

@@ -24,22 +24,19 @@ renamed as (
         probability,
         expectedrevenue as expected_revenue,
 
-        -- Dates
-        createddate as created_date,
-        closedate as close_date,
-        laststagechangedate as last_stage_change_date,
+        -- Dates (source stores as VARCHAR; cast to proper types)
+        TRY_CAST(createddate AS TIMESTAMP) as created_date,
+        TRY_CAST(closedate AS DATE) as close_date,
+        TRY_CAST(laststagechangedate AS DATE) as last_stage_change_date,
 
-        -- Flags
-        isclosed as is_closed,
-        iswon as is_won,
-        isdeleted as is_deleted,
+        -- Flags (source stores as BIGINT 1/0; cast to BOOLEAN)
+        CAST(isclosed AS BOOLEAN) as is_closed,
+        CAST(iswon AS BOOLEAN) as is_won,
 
         -- Audit fields
-        lastmodifieddate as last_modified_date,
-        systemmodstamp as system_modified_timestamp
+        TRY_CAST(lastmodifieddate AS TIMESTAMP) as last_modified_date
 
     from source
-    where isdeleted = false  -- Exclude soft-deleted records
 )
 
 select * from renamed

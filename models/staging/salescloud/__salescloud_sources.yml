@@ -2,8 +2,8 @@ version: 2
 
 sources:
   - name: salescloud
-    database: '`sampledata`.`salesforce`'
-    schema: salescloud
+    database: salesforce_sales_cloud
+    schema: main
     tables:
       - name: opportunity
         description: Salesforce opportunity records representing sales pipeline

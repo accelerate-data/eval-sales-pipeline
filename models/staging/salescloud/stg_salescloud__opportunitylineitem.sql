@@ -26,11 +26,11 @@ renamed as (
 
         -- Additional attributes
         Description as description,
-        ServiceDate as service_date,
+        TRY_CAST(ServiceDate AS DATE) as service_date,
         SortOrder as sort_order,
 
         -- Audit fields
-        CreatedDate as created_date
+        TRY_CAST(CreatedDate AS TIMESTAMP) as created_date
 
     from source
 )
